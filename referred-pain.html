@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>月下陪学 · 牵涉痛图谱</title>
+<style>
+:root{color-scheme:light dark;--paper:light-dark(#fffbf8,#221a22);--ink:light-dark(#392b38,#f6e8ed);--muted:light-dark(#6c5461,#d5b9c8);--wine:light-dark(#872b50,#f2a5c1);--wash:light-dark(#f7e8ed,#392632);--line:light-dark(#dec7cf,#694557);--teal:light-dark(#146968,#81dfd4);font:16px/1.55 system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+*{box-sizing:border-box}body{margin:0}main{max-width:1080px;margin:auto;padding:clamp(14px,4vw,42px)}header{padding:20px 24px;border-radius:20px;background:var(--wash);display:flex;align-items:center;justify-content:space-between;gap:12px}header h1{font-size:clamp(1.5rem,4vw,2.4rem);margin:.2em 0}header p,figure,.copy p{margin:.4em 0}small,figcaption,footer{color:var(--muted)}.moon{color:var(--wine);font-size:3rem}nav,.row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}button,textarea{font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:9px 12px}button{min-height:44px;cursor:pointer}button[aria-pressed=true],.primary{background:var(--wine);color:light-dark(white,#2a1521);border-color:transparent}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--teal);outline-offset:2px}a{color:var(--wine)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel{min-width:0;padding:16px;border:1px solid var(--line);border-radius:18px}.panel h2{margin:0 0 .4em;font-size:1.2rem}.map{display:block;width:min(100%,385px);margin:auto;height:auto}.body{fill:var(--wash);stroke:var(--line);stroke-width:1.5}.source{fill:var(--wine);stroke:var(--paper);stroke-width:2}.pain{fill:var(--teal);fill-opacity:.27;stroke:var(--teal);stroke-width:2;stroke-dasharray:4 3}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.87rem}.legend b:first-child{color:var(--wine)}.legend b:last-child{color:var(--teal)}.steps{list-style:none;padding:0;display:grid;gap:6px}.steps li{padding:8px;border-left:3px solid var(--line)}.steps .active{border-color:var(--wine);background:var(--wash);font-weight:600}.callout{padding:12px;background:var(--wash);border-radius:12px}textarea{width:100%;min-height:85px;font-size:16px}details{margin:18px 0}summary{cursor:pointer}footer{font-size:.9rem}#quizResult:empty{display:none}@media(max-width:680px){.grid{grid-template-columns:1fr}.map{max-width:310px}}
+</style>
+<main>
+<header><div><small>月下陪学 · 诊断学 / 常见症状</small><h1>牵涉痛图谱</h1><p>把「哪里出了问题」和「哪里感觉痛」分开。</p></div><span class="moon" aria-hidden="true">☾</span></header>
+<nav id="cases" aria-label="选择病例"></nav>
+<nav id="layers" aria-label="学习层"></nav>
+<section class="grid" aria-label="交互图谱">
+<figure class="panel">
+<svg class="map" viewBox="0 0 350 280" role="img" aria-labelledby="mapTitle"><title id="mapTitle">前后体表示意</title>
+<defs><g id="silhouette"><ellipse class="body" cx="0" cy="42" rx="21" ry="26"/><path class="body" d="M-12 66 L-13 78 Q-37 80 -45 94 L-59 163 Q-64 177 -57 181 Q-51 183 -47 171 L-32 119 Q-30 149 -24 168 L-29 188 Q-34 203 -24 246 L-9 246 L0 212 L9 246 L24 246 Q34 203 29 188 L24 168 Q30 149 32 119 L47 171 Q51 183 57 181 Q64 177 59 163 L45 94 Q37 80 13 78 L12 66 Z"/></g></defs>
+<use href="#silhouette" x="86"/><use href="#silhouette" x="263"/>
+<g id="marks"></g>
+<g fill="var(--muted)" font-size="13" text-anchor="middle"><text x="86" y="267">正面</text><text x="263" y="267">背面</text><text x="43" y="22">右</text><text x="129" y="22">左</text><text x="220" y="22">左</text><text x="306" y="22">右</text></g>
+</svg>
+<div class="legend"><b>● 病灶或刺激源</b><b>◌ 可能感到疼的位置</b></div>
+<figcaption>左右按患者自身；高亮范围是示意，不是精确皮节或诊断分界。</figcaption>
+</figure>
+<section class="panel copy" id="lesson" aria-label="当前学习层"></section>
+</section>
+<details><summary>课内名解原句与术语口径</summary>
+<p><strong>原句</strong>（《诊断学学习指导与习题集》第4版，「腹痛」名词解释，校内资料扫描转录）：</p>
+<blockquote>牵涉痛:指内脏性疼痛牵涉到身体体表部位，即内脏痛觉信号传至相应脊髓节段，引起该节段支配的体表部位疼痛。</blockquote>
+<p>同书「胸痛」名解把放射痛与牵涉痛并称。本图谱拆开的是<strong>机制</strong>：异位感痛、神经根性放射、不同组织先后受累；不能只凭病历写了「放射」二字就判机制。</p>
+</details>
+<footer>教学示意，不用于自诊。参考：<a href="https://nba.uth.tmc.edu/neuroscience/m/s2/chapter07.html">UTHealth · 痛觉通路</a> · <a href="https://www.merckmanuals.com/professional/gastrointestinal-disorders/acute-abdomen-and-surgical-gastroenterology/acute-abdominal-pain?qt=appendicitis">Merck · 急性腹痛</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/17197405/">Kreiner 等 · 心肌缺血的口颌面痛</a></footer>
+</main>
+<script>
+'use strict';
+const cases=[
+ {name:'心肌 → 左臂',title:'心肌缺血：为什么左臂也能痛？',src:'心肌缺血',source:[[93,110,8,9]],pain:[[131,127,10,25]],to:'左肩至上臂内侧（经典示例）',anchor:'上胸髓节段（常用 T1–T5 作教学锚点）',opts:['右肩尖','左上臂内侧','同侧腹股沟'],correct:1,trap:'左臂痛不是心肌缺血的必要条件；左臂痛也不是心肌缺血的充分条件。',quiz:'如果只有左上臂痛，没有胸痛，能否凭部位排除或确诊心肌缺血？',answer:'都不能。牵涉区域给的是线索，不是唯一映射；还要结合诱因、伴随症状与临床评估。'},
+ {name:'膈 → 肩尖',title:'右侧中央膈受刺激：痛点为什么能在肩尖？',src:'右侧中央膈附近受刺激',source:[[73,135,15,5]],pain:[[50,91,12,8]],to:'右肩尖',anchor:'膈神经 → C3–C5；肩尖皮肤的锁骨上神经主要来自 C3–C4',opts:['右肩尖','脐周','左小腿'],correct:0,trap:'这里指中央膈相关的膈神经感觉区；别把整个膈周缘的感觉都归给膈神经。',quiz:'膈神经是不是一路把痛觉直接送进肩尖皮肤？',answer:'不是。膈神经把信号向中枢传入；颈髓层面的感觉输入重叠可解释肩尖感痛，并不是痛觉沿神经倒流到肩。'},
+ {name:'胆囊 → 肩胛',title:'胆囊痛：右肩胛区为什么也要问？',src:'胆囊受刺激',source:[[72,143,6,8]],pain:[[283,110,13,12]],to:'右肩胛区（也可伴右上腹或上腹痛）',anchor:'胆囊内脏感觉与体壁感觉输入的中枢会聚；此处不要求硬背一个精确节段',opts:['右肩胛区','左踝','左侧腹股沟'],correct:0,trap:'肩胛区是后侧；上一例肩尖是肩的上外端。不要把所有右肩附近痛都归为同一条膈神经通路。',quiz:'胆囊痛牵涉右肩胛区，与中央膈刺激牵涉肩尖，能否仅凭都在“右肩附近”就认定同一路径？',answer:'不能。感痛位置接近不代表传入路径一致；应分别看刺激的组织与感觉通路。'},
+ {name:'输尿管 → 腹股沟',title:'右输尿管结石：为什么痛可从腰侧到腹股沟？',src:'右输尿管受刺激',source:[[69,171,4,14]],pain:[[67,199,12,7]],to:'右腹股沟（可伴右腰侧痛）',anchor:'输尿管内脏传入进入胸腰髓相关节段；典型区域是记忆锚点',opts:['右肩胛','左肩尖','右腹股沟'],correct:2,trap:'腰到腹股沟是典型描述，不等于能用痛点精确读出结石所在的位置。',quiz:'能否用体表最痛的那一点来精确定位结石？',answer:'不能。体表感痛区域与输尿管内的具体位置不是一对一，不能拿这张示意图代替检查。'},
+ {name:'阑尾：脐周 → 右下腹',title:'阑尾炎：后来的右下腹痛还是同一种机制吗？',src:'阑尾炎症',source:[[69,180,5,7]],pain:[[86,161,13,10]],late:[[69,180,13,9]],to:'早期脐周；随后可出现右下腹局限痛',anchor:'早期：中肠内脏传入（T10 是教学锚点）；后期：邻近壁层腹膜受刺激，躯体感觉参与',opts:['脐周','肩尖','左臂'],correct:0,trap:'后期右下腹痛是邻近壁层腹膜受刺激后的局限性躯体痛，不是把同一条牵涉痛“搬家”。并非人人都出现典型顺序。',quiz:'如果炎症尚未波及壁层腹膜，哪一种机制还没被加进来？',answer:'右下腹局部的壁层腹膜躯体痛机制。早期内脏传入可以先让患者感到脐周痛。'},
+ {name:'口腔延伸：心肌 → 下颌',title:'下颌痛：为什么不能先认定是牙？',src:'心肌缺血',source:[[93,110,8,9]],pain:[[86,60,16,7]],to:'下颌或牙区（部分患者）',anchor:'颌面牵涉可涉及心脏传入与颈部、三叉感觉系统之间的中枢联系；并非简单套用 T1–T5 体表图',opts:['下颌或牙区','足底','膝关节'],correct:0,trap:'研究观察到颌面感痛甚至可以是唯一主诉；图中不是一个“可凭痛点诊断”的牙位。',quiz:'能否把“心肌 → 下颌”直接解释成下颌皮肤由 T1–T5 支配？',answer:'不能。不能把左臂的胸髓教学模型原样套给三叉感觉区。把临床观察与具体通路的解释分开。'}
+];
+const layers=['① 先猜痛点','② 病灶与体表','③ 神经通路','④ 对照与反例','⑤ 闭卷'];
+const $=id=>document.getElementById(id);
+let c=0,l=0,choice=-1,step=0,late=false,mode=0,reveal=false,draft='';
+let records={};
+try{records=JSON.parse(localStorage.getItem('referred-pain-v1')||'{}')||{}}catch{}
+function btn(text,attr,selected){return '<button type="button" '+attr+(selected===undefined?'':' aria-pressed="'+selected+'"')+'>'+text+'</button>'}
+function ellipse([x,y,rx,ry],cls){return '<ellipse class="'+cls+'" cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'"/>'}
+function render(){
+ const d=cases[c],show=l>0&&l!==4||l===0&&choice>=0||l===4&&reveal;
+ const prompts=['心肌缺血','中央膈刺激','胆囊痛','输尿管结石','阑尾炎','口腔延伸'];
+ $('cases').innerHTML=cases.map((x,i)=>btn(i+1+'. '+(l===4?'闭卷':l===0?prompts[i]:x.name),'data-case="'+i+'"',i===c)).join('');
+ $('layers').innerHTML=layers.map((x,i)=>btn(x,'data-layer="'+i+'"',i===l)).join('');
+ $('marks').innerHTML=(l===4&&!reveal?'':d.source.map(x=>ellipse(x,'source')).join(''))+(show?(late&&d.late?d.late:d.pain).map(x=>ellipse(x,'pain')).join(''):'');
+ $('mapTitle').textContent=show?(late&&d.late?'后期：右下腹局限痛':d.src+'；可能感痛：'+d.to):'体表示意；未显示感痛位置';
+ let html='';
+ if(l===0)html='<h2>刺激源：'+d.src+'</h2><p>如果痛感不只出现在病灶附近，'+(d.late?'早期':'另一个典型或已报道的')+'位置会在哪里？</p><div class="row">'+d.opts.map((x,i)=>btn(x,'data-choice="'+i+'"',choice===i)).join('')+'</div>'+(choice>=0?'<p class="callout" role="status">'+(choice===d.correct?'猜对了。':'这次没猜中。')+d.to+'。点②，把两处位置对起来。</p>':'');
+ if(l===1)html='<h2>'+d.title+'</h2><p><b>实际刺激：</b>'+d.src+'</p><p><b>感到疼：</b>'+d.to+'</p>'+(d.late?'<div class="row">'+btn('早期 · 内脏痛','data-phase="0"',!late)+btn('后期 · 局限性躯体痛','data-phase="1"',late)+'</div><p class="callout">'+(late?'壁层腹膜受刺激，右下腹可出现局限痛。':'内脏传入使痛感可出现在脐周。')+'</p>':'<p class="callout">【半】共享通路可以推；具体哪块区域不能只从器官名字推，先记这个配对。</p>');
+ if(l===2){
+  const path=mode===0?[d.src,'深部伤害性传入',c===5?'相关中枢通路可与颌面感觉系统联系':'与体壁输入可在中枢会聚','上行后可感到：'+d.to]:['体表本身受伤','躯体伤害性传入','进入中枢并上行','痛感可落在受伤区域'];
+  $('marks').innerHTML=mode===0?d.source.map(x=>ellipse(x,'source')).join('')+(step===3?d.pain.map(x=>ellipse(x,'pain')).join(''):''):ellipse(d.pain[0],'source')+(step===3?ellipse(d.pain[0],'pain'):'');
+  $('mapTitle').textContent=mode===0?'当前为深部输入模式':'当前为体表局部输入模式';
+  html='<h2>【推】哪条输入真的被激活？</h2><div class="row">'+btn('深部刺激','data-mode="0"',mode===0)+btn('体表局部刺激','data-mode="1"',mode===1)+'</div><ol class="steps">'+path.map((x,i)=>'<li class="'+(i===step?'active':'')+'" '+(i===step?'aria-current="step"':'')+'>'+(i+1)+' · '+(i<=step?x:'尚未揭示')+'</li>').join('')+'</ol><div class="row">'+btn(step<3?'沿通路走一步':'重走通路','data-step class="primary"')+'</div><p class="callout"><b>接回生理：</b>会聚—投射是解释模型，不是信号从病灶跑到痛点。'+(step===3&&mode===0?'<br><b>本例锚点：</b>'+d.anchor:'')+'</p>';
+ }
+ if(l===3)html='<h2>【推】这个配对哪里会失效？</h2><p class="callout">'+d.trap+'</p><p><b>局部痛：</b>痛感与受刺激组织的位置对应。</p><p><b>牵涉痛：</b>这里重点看异位感痛与输入会聚。</p><p><b>神经根性放射：</b>神经根受刺激时，痛可沿肢体某一区域向远端延伸；与内脏—体壁会聚不是同一个解释。</p><p><b>考试提醒：</b>描述「向某处放射」本身不够，先找实际受刺激组织。</p>';
+ if(l===4)html='<h2>闭卷 · 先用自己的话说</h2><p>'+d.quiz+'</p><label for="draft">你的推理</label><textarea id="draft" placeholder="先说哪儿受刺激，再说哪儿感到痛。"></textarea><div class="row">'+btn(reveal?'隐藏解析':'看解析','data-reveal class="primary"')+'</div>'+(reveal?'<p class="callout" role="status">'+d.answer+'</p><p>标一下这题：</p><div class="row">'+['讲得清','机制卡住','部位没记住'].map(x=>btn(x,'data-rating="'+x+'"',records[c]===x)).join('')+'</div><p id="quizResult" role="status">'+(records[c]?'本机标记：'+records[c]:'')+'</p>':'');
+ $('lesson').innerHTML=html;
+ if($('draft'))$('draft').value=draft;
+}
+document.addEventListener('input',e=>{if(e.target.id==='draft')draft=e.target.value});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const k=b.dataset;
+ if(k.case!==undefined){c=+k.case;choice=-1;step=0;late=false;mode=0;reveal=false;draft=''}
+ if(k.layer!==undefined){l=+k.layer;late=false;step=0;mode=0;reveal=false}
+ if(k.choice!==undefined)choice=+k.choice;
+ if(k.phase!==undefined)late=k.phase==='1';
+ if(k.mode!==undefined){mode=+k.mode;step=0}
+ if(k.step!==undefined)step=(step+1)%4;
+ if(k.reveal!==undefined)reveal=!reveal;
+ if(k.rating){records[c]=k.rating;try{localStorage.setItem('referred-pain-v1',JSON.stringify(records))}catch{}}
+ const selector=b.getAttributeNames().find(x=>x.startsWith('data-'));
+ const value=selector&&b.getAttribute(selector);
+ render();
+ if(selector){const next=document.querySelector('button['+selector+'="'+value+'"]');if(next)next.focus({preventScroll:true})}
+});
+render();
+</script>
+</html>
