@@ -1,3 +1,5 @@
+> 分类：医学学习（topic: medical-learning）
+
 # 诊断学 · 随身图谱
 
 面向浏览器与 iPad 的静态交互学习图谱。
