@@ -3,9 +3,186 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>月下陪学 · 牵涉痛图谱</title>
-<style>
-:root{color-scheme:light dark;--paper:light-dark(#fffbf8,#221a22);--ink:light-dark(#392b38,#f6e8ed);--muted:light-dark(#6c5461,#d5b9c8);--wine:light-dark(#872b50,#f2a5c1);--wash:light-dark(#f7e8ed,#392632);--line:light-dark(#dec7cf,#694557);--teal:light-dark(#146968,#81dfd4);font:16px/1.55 system-ui,sans-serif;background:var(--paper);color:var(--ink)}
-*{box-sizing:border-box}body{margin:0}main{max-width:1080px;margin:auto;padding:clamp(14px,4vw,42px)}header{padding:20px 24px;border-radius:20px;background:var(--wash);display:flex;align-items:center;justify-content:space-between;gap:12px}header h1{font-size:clamp(1.5rem,4vw,2.4rem);margin:.2em 0}header p,figure,.copy p{margin:.4em 0}small,figcaption,footer{color:var(--muted)}.moon{color:var(--wine);font-size:3rem}nav,.row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}button,textarea{font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:9px 12px}button{min-height:44px;cursor:pointer}button[aria-pressed=true],.primary{background:var(--wine);color:light-dark(white,#2a1521);border-color:transparent}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--teal);outline-offset:2px}a{color:var(--wine)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel{min-width:0;padding:16px;border:1px solid var(--line);border-radius:18px}.panel h2{margin:0 0 .4em;font-size:1.2rem}.map{display:block;width:min(100%,385px);margin:auto;height:auto}.body{fill:var(--wash);stroke:var(--line);stroke-width:1.5}.source{fill:var(--wine);stroke:var(--paper);stroke-width:2}.pain{fill:var(--teal);fill-opacity:.27;stroke:var(--teal);stroke-width:2;stroke-dasharray:4 3}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.87rem}.legend b:first-child{color:var(--wine)}.legend b:last-child{color:var(--teal)}.steps{list-style:none;padding:0;display:grid;gap:6px}.steps li{padding:8px;border-left:3px solid var(--line)}.steps .active{border-color:var(--wine);background:var(--wash);font-weight:600}.callout{padding:12px;background:var(--wash);border-radius:12px}textarea{width:100%;min-height:85px;font-size:16px}details{margin:18px 0}summary{cursor:pointer}footer{font-size:.9rem}#quizResult:empty{display:none}@media(max-width:680px){.grid{grid-template-columns:1fr}.map{max-width:310px}}
+<style id="study-desk-theme">
+:root {
+  color-scheme: light dark;
+  --desk-bg: light-dark(#f6f8fc, #111520);
+  --paper: light-dark(#ffffff, #191f2e);
+  --wash: light-dark(#eef3fb, #222a3d);
+  --ink: light-dark(#1a1d24, #edf2fb);
+  --muted: light-dark(#5c667a, #9da8be);
+  --line: light-dark(#e1e7f2, #2d374f);
+  --line-strong: light-dark(#c5d2e8, #3f4d6b);
+  --wine: light-dark(#1b6ef3, #7cacf8);
+  --lesion: light-dark(#d93025, #ff8982);
+  --teal: light-dark(#0d7a75, #5eead4);
+  --on-accent: light-dark(#ffffff, #0b1933);
+  --desk-gemini-bar: linear-gradient(90deg, #1b6ef3 0%, #4f46e5 55%, #7c3aed 100%);
+  --desk-shadow: light-dark(
+    0 2px 6px rgba(15, 23, 42, 0.04), 0 12px 28px -8px rgba(15, 23, 42, 0.07),
+    0 12px 30px -8px rgba(0, 0, 0, 0.42)
+  );
+  --desk-spring: cubic-bezier(0.22, 1.22, 0.36, 1);
+  --desk-spring-press: cubic-bezier(0.2, 1.35, 0.42, 1);
+  --desk-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  font: 16px/1.62 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  background: var(--desk-bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: desk-out 0.18s ease-out both; }
+::view-transition-new(root) { animation: desk-in 0.34s var(--desk-ease-out) both; }
+@keyframes desk-out { to { opacity: 0; transform: translateY(-4px); } }
+@keyframes desk-in { from { opacity: 0; transform: translateY(8px); } }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background:
+    radial-gradient(900px 420px at 88% -6%, rgba(27, 110, 243, 0.075), rgba(124, 58, 237, 0.04) 48%, transparent 72%),
+    var(--desk-bg);
+}
+main { max-width: 1080px; margin: auto; padding: clamp(16px, 4vw, 40px); }
+header {
+  position: relative;
+  overflow: hidden;
+  padding: 22px 26px;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  box-shadow: var(--desk-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--desk-gemini-bar);
+}
+header small { color: var(--wine); font-weight: 650; letter-spacing: 0.08em; }
+header h1 { font-size: clamp(1.55rem, 3.8vw, 2.25rem); font-weight: 680; letter-spacing: -0.022em; margin: 0.2em 0; }
+header p, figure, .copy p { margin: 0.42em 0; }
+small, figcaption, footer { color: var(--muted); }
+.moon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 18px;
+  background: var(--wash);
+  color: var(--wine);
+  font-size: 1.9rem;
+  flex-shrink: 0;
+}
+nav, .row { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+button, textarea {
+  font: inherit;
+  color: inherit;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 15px;
+  transition:
+    transform 0.24s var(--desk-spring-press),
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+button { min-height: 42px; cursor: pointer; font-weight: 500; }
+@media (hover: hover) {
+  button:hover:not([aria-pressed="true"]):not(.primary) {
+    background: var(--wash);
+    border-color: var(--line-strong);
+  }
+}
+button:active { transform: scale(0.965); }
+button[aria-pressed="true"], .primary {
+  background: var(--wine);
+  color: var(--on-accent);
+  border-color: var(--wine);
+  font-weight: 600;
+  box-shadow: 0 2px 10px rgba(27, 110, 243, 0.22);
+}
+button:focus-visible, a:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--wine);
+  outline-offset: 2px;
+}
+a { color: var(--wine); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.panel {
+  min-width: 0;
+  padding: 20px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: var(--desk-shadow);
+}
+.panel h2 { margin: 0 0 0.45em; font-size: 1.22rem; font-weight: 650; letter-spacing: -0.015em; }
+.map { display: block; width: min(100%, 385px); margin: auto; height: auto; }
+.body { fill: var(--wash); stroke: var(--line-strong); stroke-width: 1.5; }
+.source { fill: var(--lesion); stroke: var(--paper); stroke-width: 2; }
+.pain { fill: var(--teal); fill-opacity: 0.28; stroke: var(--teal); stroke-width: 2; stroke-dasharray: 4 3; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.87rem; margin-top: 8px; }
+.legend b:first-child { color: var(--lesion); }
+.legend b:last-child { color: var(--teal); }
+.steps { list-style: none; padding: 0; display: grid; gap: 8px; }
+.steps li {
+  padding: 9px 12px;
+  border-left: 3px solid var(--line-strong);
+  border-radius: 0 10px 10px 0;
+  background: color-mix(in srgb, var(--wash) 45%, transparent);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.steps .active { border-color: var(--wine); background: var(--wash); font-weight: 600; }
+.callout {
+  padding: 13px 15px;
+  background: var(--wash);
+  border-left: 3px solid var(--wine);
+  border-radius: 12px;
+}
+textarea {
+  width: 100%;
+  min-height: 92px;
+  font-size: 16px;
+  border-radius: 14px;
+  padding: 11px 13px;
+  background: var(--wash);
+}
+details {
+  margin: 18px 0;
+  padding: 14px 18px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--desk-shadow);
+}
+summary { cursor: pointer; font-weight: 600; }
+blockquote {
+  margin: 10px 0;
+  padding: 10px 14px;
+  background: var(--wash);
+  border-left: 3px solid var(--wine);
+  border-radius: 0 10px 10px 0;
+}
+footer { font-size: 0.88rem; margin-top: 18px; }
+#quizResult:empty { display: none; }
+@media (max-width: 720px) {
+  .grid { grid-template-columns: 1fr; }
+  .map { max-width: 310px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
+    animation: none !important;
+    transition: none !important;
+  }
+}
 </style>
 <main>
 <header><div><small>月下陪学 · 诊断学 / 常见症状</small><h1>牵涉痛图谱</h1><p>把「哪里出了问题」和「哪里感觉痛」分开。</p></div><span class="moon" aria-hidden="true">☾</span></header>
