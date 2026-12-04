@@ -3,37 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#111520" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f2eb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a1816" media="(prefers-color-scheme: dark)">
 <meta name="description" content="脑神经与牵涉痛交互图谱，供诊断学学习与闭卷练习。">
 <meta name="apple-mobile-web-app-title" content="诊断图谱">
 <title>诊断学 · 随身图谱</title>
 <style id="study-desk-theme">
 :root {
   color-scheme: light dark;
-  --desk-bg: light-dark(#f6f8fc, #111520);
-  --desk-paper: light-dark(#ffffff, #191f2e);
-  --desk-fold: light-dark(#eef3fb, #222a3d);
-  --desk-ink: light-dark(#1a1d24, #edf2fb);
-  --desk-muted: light-dark(#5c667a, #9da8be);
-  --desk-line: light-dark(#e1e7f2, #2d374f);
-  --desk-line-strong: light-dark(#c5d2e8, #3f4d6b);
-  --desk-accent: light-dark(#1b6ef3, #7cacf8);
-  --desk-hover: light-dark(#1557c0, #98befa);
-  --desk-accent-soft: light-dark(#e8f0fe, #1f3052);
-  --desk-on-accent: light-dark(#ffffff, #0b1933);
-  --desk-gemini-bar: linear-gradient(90deg, #1b6ef3 0%, #4f46e5 55%, #7c3aed 100%);
-  --desk-shadow: light-dark(
-    0 1px 3px rgba(15, 23, 42, 0.04),
-    0 10px 28px rgba(0, 0, 0, 0.34)
-  );
-  --desk-shadow-card: light-dark(
-    0 2px 6px rgba(15, 23, 42, 0.04), 0 12px 28px -8px rgba(15, 23, 42, 0.07),
-    0 10px 30px -8px rgba(0, 0, 0, 0.42)
-  );
-  --desk-spring: cubic-bezier(0.22, 1.22, 0.36, 1);
-  --desk-spring-press: cubic-bezier(0.2, 1.35, 0.42, 1);
-  --desk-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --desk-on-accent: light-dark(#fcfbf7, #1a1816);
+  --desk-accent-strip: var(--desk-accent);
+  --desk-shadow-card: var(--desk-shadow);
   font: 16.5px/1.65 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   background: var(--desk-bg);
   color: var(--desk-ink);
@@ -49,9 +29,7 @@
 body {
   margin: 0;
   min-height: 100dvh;
-  background:
-    radial-gradient(900px 440px at 88% -6%, rgba(27, 110, 243, 0.08), rgba(124, 58, 237, 0.04) 48%, transparent 72%),
-    var(--desk-bg);
+  background: var(--desk-bg);
 }
 main { max-width: 920px; margin: auto; padding: clamp(22px, 5vw, 56px); }
 header {
@@ -69,7 +47,7 @@ header::before {
   position: absolute;
   inset: 0 0 auto 0;
   height: 3px;
-  background: var(--desk-gemini-bar);
+  background: var(--desk-accent-strip);
 }
 small {
   display: inline-block;
@@ -138,7 +116,7 @@ a:active { transform: scale(0.97); }
   border-radius: 999px;
   text-decoration: none;
   min-height: 46px;
-  box-shadow: 0 3px 12px rgba(27, 110, 243, 0.22);
+  box-shadow: 0 3px 12px var(--desk-accent-ring);
 }
 @media (hover: hover) {
   .enter:hover { background: var(--desk-hover); }
@@ -183,14 +161,130 @@ footer { font-size: 0.84rem; margin-top: 24px; color: var(--desk-muted); }
   }
 }
 </style>
+<style id="study-desk-companion-theme">
+
+/* Study Desk v3 · Warm Paper / OLED Charcoal */
+:root {
+  color-scheme: light dark;
+  --desk-bg: light-dark(#f5f2eb, #1a1816);
+  --desk-paper: light-dark(#fcfbf7, #23201d);
+  --desk-fold: light-dark(#ece7dc, #2c2824);
+  --desk-surface-subtle: light-dark(#f0ece2, #282420);
+  --desk-surface-elevated: light-dark(rgba(252, 251, 247, 0.88), rgba(35, 32, 29, 0.9));
+  --desk-ink: light-dark(#292522, #ebe5db);
+  --desk-ink-secondary: light-dark(#4b453f, #cfc7bb);
+  --desk-muted: light-dark(#766e64, #9a9185);
+  --desk-line: light-dark(#e2dbd0, #36312b);
+  --desk-line-strong: light-dark(#cec4b5, #4b443d);
+  --desk-accent: light-dark(#c4623f, #d97757);
+  --desk-hover: light-dark(#ad5130, #e58a6c);
+  --desk-accent-soft: light-dark(#f7e8e1, rgba(217, 119, 87, 0.16));
+  --desk-accent-ink: light-dark(#8c3d21, #f3b29b);
+  --desk-accent-ring: light-dark(rgba(196, 98, 63, 0.24), rgba(217, 119, 87, 0.3));
+  --desk-glass: light-dark(rgba(252, 251, 247, 0.84), rgba(35, 32, 29, 0.86));
+  --desk-lightbox-bg: light-dark(#171513, #12100e);
+  --desk-lightbox-ink: light-dark(#e8e2d8, #ebe5db);
+  --desk-lightbox-line: light-dark(#2e2a26, #2e2a25);
+  --desk-shadow-xs: 0 1px 2px rgba(41, 37, 34, 0.04);
+  --desk-shadow: 0 1px 3px rgba(41, 37, 34, 0.04), 0 8px 24px -8px rgba(41, 37, 34, 0.07);
+  --desk-shadow-float: 0 14px 38px -10px rgba(41, 37, 34, 0.16), 0 2px 8px rgba(41, 37, 34, 0.06);
+  --desk-shadow-hover: 0 4px 12px rgba(41, 37, 34, 0.06), 0 14px 28px -10px rgba(196, 98, 63, 0.14);
+  --desk-spring: cubic-bezier(0.22, 1.18, 0.36, 1);
+  --desk-spring-press: cubic-bezier(0.2, 1.32, 0.42, 1);
+  --desk-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ok: light-dark(#387050, #78b388);
+  --okbg: light-dark(#e7f2eb, rgba(107, 163, 122, 0.15));
+  --ok-line: light-dark(#b4d5c0, rgba(120, 179, 136, 0.36));
+  --bad: light-dark(#b05636, #e08d6d);
+  --badbg: light-dark(#f9ebe4, rgba(217, 119, 87, 0.15));
+  --bad-line: light-dark(#e4baa7, rgba(224, 141, 109, 0.36));
+  --warn: light-dark(#99621f, #dfa65c);
+  --warnbg: light-dark(#faf0dd, rgba(212, 155, 84, 0.15));
+  --warn-line: light-dark(#e6c993, rgba(223, 166, 92, 0.35));
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+.desk-icon-btn,
+#luna-atlas .desk-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  min-height: 36px;
+  padding: 0;
+  font-size: 1.05rem;
+  color: var(--desk-ink-secondary);
+  background: var(--desk-fold);
+  border: 1px solid var(--desk-line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.desk-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 0 8px;
+  margin: 0 0 6px -8px;
+  color: var(--desk-accent-ink);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, transform 0.22s var(--desk-spring-press);
+}
+.desk-back:hover { background: var(--desk-accent-soft); }
+.desk-back:active { transform: scale(0.975); }
+.desk-icon-btn:focus-visible { outline: 2px solid var(--desk-accent); outline-offset: 2px; }
+
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) {
+  --desk-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --desk-shadow: 0 2px 6px rgba(0, 0, 0, 0.28), 0 10px 26px -10px rgba(0, 0, 0, 0.45);
+  --desk-shadow-float: 0 16px 42px -10px rgba(0, 0, 0, 0.62), 0 2px 8px rgba(0, 0, 0, 0.35);
+  --desk-shadow-hover: 0 6px 18px rgba(0, 0, 0, 0.36), 0 14px 32px -12px rgba(217, 119, 87, 0.18);
+}
+}
+:root[data-theme="dark"] {
+  --desk-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --desk-shadow: 0 2px 6px rgba(0, 0, 0, 0.28), 0 10px 26px -10px rgba(0, 0, 0, 0.45);
+  --desk-shadow-float: 0 16px 42px -10px rgba(0, 0, 0, 0.62), 0 2px 8px rgba(0, 0, 0, 0.35);
+  --desk-shadow-hover: 0 6px 18px rgba(0, 0, 0, 0.36), 0 14px 32px -12px rgba(217, 119, 87, 0.18);
+}
+header .desk-icon-btn { position: absolute; inset: 12px 12px auto auto; }
+</style>
 </head>
 <body><main>
-<header><small>DIAGNOSTICS · STUDY ATLAS</small><h1>诊断学 · 随身图谱</h1><p>看结构，推机制，再合上答案说一遍。</p></header>
+<header><a class="desk-back" href="https://sarkazcollegewisadel.github.io/med-imaging-exam/learn/"><span aria-hidden="true">‹</span> 学习台</a><small>DIAGNOSTICS · STUDY ATLAS</small><h1>诊断学 · 随身图谱</h1><p>看结构，推机制，再合上答案说一遍。</p><button type="button" class="desk-icon-btn" data-desk-theme-toggle aria-label="切换到 OLED 暖炭夜间">☾</button></header>
 <section class="cards" aria-label="已完成图谱">
 <article class="card"><span class="number">Ⅰ</span><h2>脑神经分层图谱</h2><p>12对脑神经 · 10个局部模块<br>从外观、结构、支配到正常、受损与闭卷练习。</p><a class="enter" href="./cranial.html">进入脑神经图谱</a><a class="download" href="./cranial.html" download="脑神经分层图谱.html">保存离线文件</a></article>
 <article class="card"><span class="number">Ⅱ</span><h2>牵涉痛图谱</h2><p>6个病例 · 5个学习层<br>先猜痛点，再看病灶、神经通路与反例。</p><a class="enter" href="./referred-pain.html">进入牵涉痛图谱</a><a class="download" href="./referred-pain.html" download="牵涉痛图谱.html">保存离线文件</a></article>
 </section>
 <section class="tips"><h2>在 iPad 上使用</h2><p>用 Safari 打开本站。可点「分享 → 添加到主屏幕」，以后从图标进入；添加图标不代表已缓存全部页面。</p><p>学习记录保存在当前浏览器，不会自动同步到其他设备；脑神经图谱可在页面底部导出、导入记录。</p></section>
 <footer>教学图示，不用于自诊或操作定位。本站只包含这两份学习图谱，不包含你的学习画像或私人笔记。</footer>
-</main></body>
+</main>
+<script id="study-desk-companion-theme">
+(() => {
+  const control = document.querySelector('[data-desk-theme-toggle]');
+  const key = 'study-desk:theme:v3';
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  let explicit;
+  try { explicit = localStorage.getItem(key); } catch {}
+  function apply() {
+    const next = explicit === 'dark' || explicit === 'light' ? explicit : system.matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = next;
+    const night = next === 'dark';
+    control.textContent = night ? '☀' : '☾';
+    control.setAttribute('aria-label', night ? '切换到日间暖纸' : '切换到 OLED 暖炭夜间');
+  }
+  control.addEventListener('click', () => {
+    explicit = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem(key, explicit); } catch {}
+    apply();
+  });
+  system.addEventListener?.('change', apply);
+  apply();
+})();
+</script>
+</body>
 </html>

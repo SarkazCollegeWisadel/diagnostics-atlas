@@ -1,30 +1,23 @@
 <!doctype html>
 <html lang="zh-CN">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>月下陪学 · 牵涉痛图谱</title>
 <style id="study-desk-theme">
 :root {
   color-scheme: light dark;
-  --desk-bg: light-dark(#f6f8fc, #111520);
-  --paper: light-dark(#ffffff, #191f2e);
-  --wash: light-dark(#eef3fb, #222a3d);
-  --ink: light-dark(#1a1d24, #edf2fb);
-  --muted: light-dark(#5c667a, #9da8be);
-  --line: light-dark(#e1e7f2, #2d374f);
-  --line-strong: light-dark(#c5d2e8, #3f4d6b);
-  --wine: light-dark(#1b6ef3, #7cacf8);
-  --lesion: light-dark(#d93025, #ff8982);
-  --teal: light-dark(#0d7a75, #5eead4);
-  --on-accent: light-dark(#ffffff, #0b1933);
-  --desk-gemini-bar: linear-gradient(90deg, #1b6ef3 0%, #4f46e5 55%, #7c3aed 100%);
-  --desk-shadow: light-dark(
-    0 2px 6px rgba(15, 23, 42, 0.04), 0 12px 28px -8px rgba(15, 23, 42, 0.07),
-    0 12px 30px -8px rgba(0, 0, 0, 0.42)
-  );
-  --desk-spring: cubic-bezier(0.22, 1.22, 0.36, 1);
-  --desk-spring-press: cubic-bezier(0.2, 1.35, 0.42, 1);
-  --desk-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --paper: var(--desk-paper);
+  --wash: var(--desk-fold);
+  --ink: var(--desk-ink);
+  --muted: var(--desk-muted);
+  --line: var(--desk-line);
+  --line-strong: var(--desk-line-strong);
+  --wine: var(--desk-accent);
+  --lesion: var(--bad);
+  --teal: var(--ok);
+  --on-accent: light-dark(#fcfbf7, #1a1816);
+  --desk-accent-strip: var(--desk-accent);
   font: 16px/1.62 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   background: var(--desk-bg);
   color: var(--ink);
@@ -40,9 +33,7 @@
 body {
   margin: 0;
   min-height: 100dvh;
-  background:
-    radial-gradient(900px 420px at 88% -6%, rgba(27, 110, 243, 0.075), rgba(124, 58, 237, 0.04) 48%, transparent 72%),
-    var(--desk-bg);
+  background: var(--desk-bg);
 }
 main { max-width: 1080px; margin: auto; padding: clamp(16px, 4vw, 40px); }
 header {
@@ -63,7 +54,7 @@ header::before {
   position: absolute;
   inset: 0 0 auto 0;
   height: 3px;
-  background: var(--desk-gemini-bar);
+  background: var(--desk-accent-strip);
 }
 header small { color: var(--wine); font-weight: 650; letter-spacing: 0.08em; }
 header h1 { font-size: clamp(1.55rem, 3.8vw, 2.25rem); font-weight: 680; letter-spacing: -0.022em; margin: 0.2em 0; }
@@ -108,7 +99,7 @@ button[aria-pressed="true"], .primary {
   color: var(--on-accent);
   border-color: var(--wine);
   font-weight: 600;
-  box-shadow: 0 2px 10px rgba(27, 110, 243, 0.22);
+  box-shadow: 0 2px 10px var(--desk-accent-ring);
 }
 button:focus-visible, a:focus-visible, textarea:focus-visible {
   outline: 2px solid var(--wine);
@@ -184,8 +175,104 @@ footer { font-size: 0.88rem; margin-top: 18px; }
   }
 }
 </style>
+<style id="study-desk-companion-theme">
+
+/* Study Desk v3 · Warm Paper / OLED Charcoal */
+:root {
+  color-scheme: light dark;
+  --desk-bg: light-dark(#f5f2eb, #1a1816);
+  --desk-paper: light-dark(#fcfbf7, #23201d);
+  --desk-fold: light-dark(#ece7dc, #2c2824);
+  --desk-surface-subtle: light-dark(#f0ece2, #282420);
+  --desk-surface-elevated: light-dark(rgba(252, 251, 247, 0.88), rgba(35, 32, 29, 0.9));
+  --desk-ink: light-dark(#292522, #ebe5db);
+  --desk-ink-secondary: light-dark(#4b453f, #cfc7bb);
+  --desk-muted: light-dark(#766e64, #9a9185);
+  --desk-line: light-dark(#e2dbd0, #36312b);
+  --desk-line-strong: light-dark(#cec4b5, #4b443d);
+  --desk-accent: light-dark(#c4623f, #d97757);
+  --desk-hover: light-dark(#ad5130, #e58a6c);
+  --desk-accent-soft: light-dark(#f7e8e1, rgba(217, 119, 87, 0.16));
+  --desk-accent-ink: light-dark(#8c3d21, #f3b29b);
+  --desk-accent-ring: light-dark(rgba(196, 98, 63, 0.24), rgba(217, 119, 87, 0.3));
+  --desk-glass: light-dark(rgba(252, 251, 247, 0.84), rgba(35, 32, 29, 0.86));
+  --desk-lightbox-bg: light-dark(#171513, #12100e);
+  --desk-lightbox-ink: light-dark(#e8e2d8, #ebe5db);
+  --desk-lightbox-line: light-dark(#2e2a26, #2e2a25);
+  --desk-shadow-xs: 0 1px 2px rgba(41, 37, 34, 0.04);
+  --desk-shadow: 0 1px 3px rgba(41, 37, 34, 0.04), 0 8px 24px -8px rgba(41, 37, 34, 0.07);
+  --desk-shadow-float: 0 14px 38px -10px rgba(41, 37, 34, 0.16), 0 2px 8px rgba(41, 37, 34, 0.06);
+  --desk-shadow-hover: 0 4px 12px rgba(41, 37, 34, 0.06), 0 14px 28px -10px rgba(196, 98, 63, 0.14);
+  --desk-spring: cubic-bezier(0.22, 1.18, 0.36, 1);
+  --desk-spring-press: cubic-bezier(0.2, 1.32, 0.42, 1);
+  --desk-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ok: light-dark(#387050, #78b388);
+  --okbg: light-dark(#e7f2eb, rgba(107, 163, 122, 0.15));
+  --ok-line: light-dark(#b4d5c0, rgba(120, 179, 136, 0.36));
+  --bad: light-dark(#b05636, #e08d6d);
+  --badbg: light-dark(#f9ebe4, rgba(217, 119, 87, 0.15));
+  --bad-line: light-dark(#e4baa7, rgba(224, 141, 109, 0.36));
+  --warn: light-dark(#99621f, #dfa65c);
+  --warnbg: light-dark(#faf0dd, rgba(212, 155, 84, 0.15));
+  --warn-line: light-dark(#e6c993, rgba(223, 166, 92, 0.35));
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+.desk-icon-btn,
+#luna-atlas .desk-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  min-height: 36px;
+  padding: 0;
+  font-size: 1.05rem;
+  color: var(--desk-ink-secondary);
+  background: var(--desk-fold);
+  border: 1px solid var(--desk-line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.desk-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 0 8px;
+  margin: 0 0 6px -8px;
+  color: var(--desk-accent-ink);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, transform 0.22s var(--desk-spring-press);
+}
+.desk-back:hover { background: var(--desk-accent-soft); }
+.desk-back:active { transform: scale(0.975); }
+.desk-icon-btn:focus-visible { outline: 2px solid var(--desk-accent); outline-offset: 2px; }
+
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) {
+  --desk-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --desk-shadow: 0 2px 6px rgba(0, 0, 0, 0.28), 0 10px 26px -10px rgba(0, 0, 0, 0.45);
+  --desk-shadow-float: 0 16px 42px -10px rgba(0, 0, 0, 0.62), 0 2px 8px rgba(0, 0, 0, 0.35);
+  --desk-shadow-hover: 0 6px 18px rgba(0, 0, 0, 0.36), 0 14px 32px -12px rgba(217, 119, 87, 0.18);
+}
+}
+:root[data-theme="dark"] {
+  --desk-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --desk-shadow: 0 2px 6px rgba(0, 0, 0, 0.28), 0 10px 26px -10px rgba(0, 0, 0, 0.45);
+  --desk-shadow-float: 0 16px 42px -10px rgba(0, 0, 0, 0.62), 0 2px 8px rgba(0, 0, 0, 0.35);
+  --desk-shadow-hover: 0 6px 18px rgba(0, 0, 0, 0.36), 0 14px 32px -12px rgba(217, 119, 87, 0.18);
+}
+.map { background: var(--desk-lightbox-bg); border-radius: 15px; }
+.map .body { fill: var(--desk-lightbox-line); stroke: var(--desk-lightbox-ink); }
+.map .source { stroke: var(--desk-lightbox-ink); }
+</style>
+</head>
+<body>
 <main>
-<header><div><small>月下陪学 · 诊断学 / 常见症状</small><h1>牵涉痛图谱</h1><p>把「哪里出了问题」和「哪里感觉痛」分开。</p></div><span class="moon" aria-hidden="true">☾</span></header>
+<header><div><a class="desk-back" href="https://sarkazcollegewisadel.github.io/med-imaging-exam/learn/"><span aria-hidden="true">‹</span> 学习台</a><small>月下陪学 · 诊断学 / 常见症状</small><h1>牵涉痛图谱</h1><p>把「哪里出了问题」和「哪里感觉痛」分开。</p></div><button type="button" class="desk-icon-btn" data-desk-theme-toggle aria-label="切换到 OLED 暖炭夜间">☾</button></header>
 <nav id="cases" aria-label="选择病例"></nav>
 <nav id="layers" aria-label="学习层"></nav>
 <section class="grid" aria-label="交互图谱">
@@ -264,4 +351,29 @@ document.addEventListener('click',e=>{
 });
 render();
 </script>
+
+<script id="study-desk-companion-theme">
+(() => {
+  const control = document.querySelector('[data-desk-theme-toggle]');
+  const key = 'study-desk:theme:v3';
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  let explicit;
+  try { explicit = localStorage.getItem(key); } catch {}
+  function apply() {
+    const next = explicit === 'dark' || explicit === 'light' ? explicit : system.matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = next;
+    const night = next === 'dark';
+    control.textContent = night ? '☀' : '☾';
+    control.setAttribute('aria-label', night ? '切换到日间暖纸' : '切换到 OLED 暖炭夜间');
+  }
+  control.addEventListener('click', () => {
+    explicit = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem(key, explicit); } catch {}
+    apply();
+  });
+  system.addEventListener?.('change', apply);
+  apply();
+})();
+</script>
+</body>
 </html>
